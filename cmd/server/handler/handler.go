@@ -5,6 +5,7 @@ import (
 	"net/http"
 	"slices"
 
+	"github.com/gorilla/sessions"
 	"github.com/labstack/echo/v5"
 )
 
@@ -29,6 +30,8 @@ type Handler struct {
 	ItemMaxID   int
 	Items       map[string]*Item
 	ListDetails ListDetails
+	Store       *sessions.CookieStore
+	SessionName string
 }
 
 func (h *Handler) generateID() string {

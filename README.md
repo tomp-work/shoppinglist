@@ -28,6 +28,7 @@ Frontend:
 
 ## TODO
 
+- [ ] Create auth/session middleware for protected end points
 - [ ] Consider using UUIDs
 - [ ] Improve FE status/error handling
 
@@ -52,3 +53,8 @@ Frontend:
 - [x] Refactor: total calculation is done on create/delete and persisted in ListDetails.
 - [x] Story8: spending limit: FE
 - [x] Remove quantity from ListItem
+- [x] Move API to /api
+- [x] Move types to types.ts (refactor required before finishing api.ts refactor)
+- [x] Finish moving API functions to api.ts
+- [x] Create '/api/login' POST end point
+- [x] Create '/api/logout' POST end point

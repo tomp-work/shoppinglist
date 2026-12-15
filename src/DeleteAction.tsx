@@ -1,17 +1,8 @@
 import { Button } from 'antd';
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 import './App.css'
+import { deleteItem } from './api'
 import { DeleteOutlined } from '@ant-design/icons';
-
-const deleteItem = async (id: string) => {
-    const response = await fetch(`http://localhost:1323/item/${id}`, {
-        method: 'DELETE',
-    });
-    if (!response.ok) {
-        console.log('Failed to delete item');
-        throw new Error('Failed to delete item');
-    }
-};
 
 type DeleteActionProps = {
     id: string;
