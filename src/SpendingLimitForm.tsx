@@ -1,36 +1,11 @@
 import { Button, Form, InputNumber, type FormProps } from 'antd';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import './App.css'
-
-type ListDetails = {
-  spendingLimit: number;
-}
+import { getListDetails, updateListDetails } from './api.ts';
+import type { ListDetails } from './types.ts';
 
 type FieldType = {
   spendingLimit: number;
-};
-
-const getListDetails = async () => {
-  const res = await fetch("http://localhost:1323/list");
-  if (!res.ok) {
-    console.log('Failed to fetch list details');
-    throw new Error('Failed to fetch list details');
-  }
-  return res.json();
-};
-
-const updateListDetails = async (data: ListDetails) => {
-  const response = await fetch('http://localhost:1323/list', {
-    method: "PUT",
-    headers: {
-      'Content-Type': 'application/json',
-    },
-    body: JSON.stringify(data),
-  });
-  if (!response.ok) {
-    throw new Error('Failed to create item');
-  }
-  return response.json();
 };
 
 export default function SpendingLimitForm() {

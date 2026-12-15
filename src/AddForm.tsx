@@ -1,5 +1,6 @@
-import { Button, Form, Input, InputNumber, type FormProps } from 'antd';
+import { Button, Form, Input, InputNumber, type FormProps } from 'antd'
 import { useMutation, useQueryClient } from '@tanstack/react-query'
+import { createItem } from './api'
 import './App.css'
 
 type Item = {
@@ -16,20 +17,6 @@ type FieldType = {
 export default function AddForm() {
 
   const queryClient = useQueryClient();
-
-  const createItem = async (data: Item) => {
-    const response = await fetch('http://localhost:1323/item', {
-      method: "POST",
-      headers: {
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify(data),
-    });
-    if (!response.ok) {
-      throw new Error('Failed to create item');
-    }
-    return response.json();
-  };
 
   const createMutation = useMutation({
     mutationFn: (data: Item) => createItem(data),

@@ -8,22 +8,9 @@ import MoveDownAction from './MoveDownAction.tsx';
 import SpendingLimitForm from './SpendingLimitForm.tsx';
 import TotalPriceTableSummary from './TotalPriceTableSummary.tsx';
 import './App.css';
-
-type Item = {
-    id?: string;
-    name: string;
-    picked: boolean;
-    price: number;
-}
-
-const getItemList = async () => {
-    const res = await fetch("http://localhost:1323/item");
-    if (!res.ok) {
-        console.log('Failed to fetch list items');
-        throw new Error('Failed to fetch list items');
-    }
-    return res.json();
-};
+import type { Item } from './types.ts';
+import { getItemList } from './api.ts';
+import LogoutButton from './Logout.tsx';
 
 export default function ShoppingList() {
     const { isPending, error, data } = useQuery({
@@ -72,18 +59,21 @@ export default function ShoppingList() {
     ];
 
     return (
-        <Card title="Shopping List">
-            <AddForm />
-            <Divider />
-            <Table
-                bordered
-                rowKey="id"
-                dataSource={data}
-                columns={columns}
-                summary={() => <TotalPriceTableSummary />}
-            />
-            <Divider />
-            <SpendingLimitForm />
-        </Card >
+        <>
+            <LogoutButton />
+            <Card title="Shopping List">
+                <AddForm />
+                <Divider />
+                <Table
+                    bordered
+                    rowKey="id"
+                    dataSource={data}
+                    columns={columns}
+                    summary={() => <TotalPriceTableSummary />}
+                />
+                <Divider />
+                <SpendingLimitForm />
+            </Card >
+        </>
     )
 }

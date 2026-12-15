@@ -2,16 +2,7 @@ import { Button } from 'antd';
 import { UpCircleOutlined } from '@ant-design/icons';
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 import './App.css'
-
-const moveItemUp = async (id: string) => {
-    const response = await fetch(`http://localhost:1323/item/${id}/up`, {
-        method: 'POST',
-    });
-    if (!response.ok) {
-        console.log('Failed to move item up');
-        throw new Error('Failed to move item up');
-    }
-};
+import { moveItemUp } from './api'
 
 type MoveUpActionProps = {
     id: string;

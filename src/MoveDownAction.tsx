@@ -2,16 +2,7 @@ import { Button } from 'antd';
 import { DownCircleOutlined } from '@ant-design/icons';
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 import './App.css'
-
-const moveItemDown = async (id: string) => {
-    const response = await fetch(`http://localhost:1323/item/${id}/down`, {
-        method: 'POST',
-    });
-    if (!response.ok) {
-        console.log('Failed to move item down');
-        throw new Error('Failed to move item down');
-    }
-};
+import { moveItemDown } from './api'
 
 type MoveDownActionProps = {
   id: string;

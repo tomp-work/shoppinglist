@@ -1,25 +1,7 @@
 import { Checkbox, type CheckboxProps } from 'antd';
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 import './App.css';
-
-type ItemUpdate = {
-    id: string;
-    picked: boolean;
-}
-
-const updateItem = async (update: ItemUpdate) => {
-    const response = await fetch(`http://localhost:1323/item/${update.id}`, {
-        method: 'PUT',
-        headers: {
-            'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({picked: update.picked}),
-    });
-    if (!response.ok) {
-        throw new Error('Failed to create item');
-    }
-    return response.json();
-};
+import type { ItemUpdate } from './types'
 
 type PickedCheckboxProps = {
     id: string;

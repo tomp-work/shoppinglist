@@ -1,22 +1,8 @@
 import { Table } from 'antd';
 import { useQuery } from '@tanstack/react-query'
 import './App.css'
-
-type ListDetails = {
-    totalprice: number;
-    spendingLimit: number;
-}
-
-const getListDetails = async (): Promise<ListDetails> => {
-    const res = await fetch(`http://localhost:1323/list`, {
-        method: 'GET',
-    });
-    if (!res.ok) {
-        console.log('Failed to calculate total list price');
-        throw new Error('to calculate total list price');
-    }
-    return res.json();
-};
+import type { ListDetails } from './types.ts'
+import { getListDetails } from './api.ts'
 
 export default function TotalPriceTableSummary() {
     const query = useQuery({
